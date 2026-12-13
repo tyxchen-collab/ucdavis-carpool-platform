@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { matchTrips, pacificNow } from '../src/lib/matching.ts';
-import { trips } from '../src/lib/trips.ts';
+import { trips } from './fixtures/legacy-trips.ts';
 
 const now = new Date('2026-11-01T18:00:00Z');
 const trip = { id: 'a', from: 'Davis', to: 'SFO', date: '2026-11-20', time: '09:00', flexibility: 30, traveling: 1, availableSeats: 2, status: 'active', seats: 2, name: '测试', note: '', category: '模拟' };

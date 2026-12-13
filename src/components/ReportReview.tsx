@@ -1,0 +1,5 @@
+'use client';
+import ConfirmedOperation from './ConfirmedOperation';
+import {moderateReport} from '@/app/operations/reports/actions';
+import type {Review} from '@/lib/release-safety';
+export default function ReportReview({principal,review:r}:{principal:string;review:Review}){return <article className="panel"><h2>{r.tripTitle}</h2><p>举报原因：{{harassment:'骚扰或不当内容',spam:'垃圾信息',privacy:'泄露隐私',other:'其他问题'}[r.reason]}</p><blockquote className="message-body">{r.body}</blockquote><p>消息：{r.moderationState==='hidden'?'已隐藏':'可见'} · 处理状态：{{open:'待审核',dismissed:'已驳回',actioned:'已处理'}[r.resolution]}</p><div className="review-actions">{(['hide'] as const).map(action=><ConfirmedOperation key={principal+r.reportId+action} principal={principal} initiallyComplete={r.resolution!=='open'} scope={'report-'+r.reportId} label={action==='hide'?'隐藏消息并处理':'驳回举报'} consequences={action==='hide'?'隐藏后，成员在重新读取记录时不再看到这条消息。操作将留下审核记录，无法撤回他人已阅读或保存的内容。':'保留消息并将这条举报标为已审核。操作将留下审核记录。'} run={(id,readOnly)=>moderateReport(principal,r.reportId,action,id,readOnly)}/>)}</div></article>;}

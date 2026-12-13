@@ -1,0 +1,363 @@
+{
+  "description": "Public runtime and canonical migration integrity; no private environment metadata.",
+  "runtime": [
+    {
+      "path": "src/app/auth/actions.ts",
+      "sha256": "de4611db9fcc14c84eaeb0ee1f273ba1dfeae0ff3d23e728e2617adb865551b1"
+    },
+    {
+      "path": "src/app/auth/confirm/route.ts",
+      "sha256": "7f7e0bab50aed0a6cb4a0cb6cac362a31088fba84e630e6c844c05446e8ee4ea"
+    },
+    {
+      "path": "src/app/conversation/actions.ts",
+      "sha256": "18f8d31e495ee0f30e3b23e49e50cdce0fc1098b2f3fcd20cc149f4df19fb5bd"
+    },
+    {
+      "path": "src/app/dashboard/error.tsx",
+      "sha256": "769e454d2412fd717fdfd5ef67a552d43a5447d6625f641225e4ff2833b76124"
+    },
+    {
+      "path": "src/app/dashboard/loading.tsx",
+      "sha256": "1101ed85462480dd6307996a0b7ef168ec62241622e7fa51b6b232eae56768c3"
+    },
+    {
+      "path": "src/app/dashboard/page.tsx",
+      "sha256": "acabc0de1876e23b5004ea034b486eb1df357f61b9eeb63b39f3df60a798a60f"
+    },
+    {
+      "path": "src/app/dashboard/trips/[id]/requests/not-found.tsx",
+      "sha256": "d007453ff980ec98d39dc795b60050968c73b9c4a8d572ed2319d2c0b91f8e6d"
+    },
+    {
+      "path": "src/app/dashboard/trips/[id]/requests/page.tsx",
+      "sha256": "71ae226509d87fb335d58967e802833b127d58f2848140c8797fcc6e7f0fddd3"
+    },
+    {
+      "path": "src/app/dashboard/trips/cancellation-actions.ts",
+      "sha256": "10e954b1cf6495bf4e6acc181b2e5092e4b77eba50c1a678b45d9700a2aee5b7"
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "9ce881f2de3e709f1f7c59e6bfc228c76cefb70b39d705d953d1f9d6de42c227"
+    },
+    {
+      "path": "src/app/integration/auth-confirmation/route.ts",
+      "sha256": "8833cbd681109eb1dab7f707d64f93f20d3e08713b027da25e5d545d84cd7e08"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "1c9612e36435d1f1e2e1887719fd5bff39074434cc163c2150cec2d6b894af0e"
+    },
+    {
+      "path": "src/app/loading.tsx",
+      "sha256": "18472a966307f5c1cbc24b66e77ccc36110b390a4e1b17268232140191e729ee"
+    },
+    {
+      "path": "src/app/login/page.tsx",
+      "sha256": "22ebf24936b6141218f18631d8692f0d3e15592fa57e6edd0ce665348e67fcb2"
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "sha256": "efcf7a4d7644da477eee758dd90dd5b6e2898cf5e5b70787b9118b65bd158998"
+    },
+    {
+      "path": "src/app/operations/reports/actions.ts",
+      "sha256": "0b0ccc17b17c8829478c651cf9fac089f5e33f82faf53dfa274b745df77c9498"
+    },
+    {
+      "path": "src/app/operations/reports/page.tsx",
+      "sha256": "1c7ac00d1530631ab2eee15fd9d314799cae98bd493961e3237279564564ea40"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "sha256": "a0f57fad22ec38ef547fcc9486cb3f651d17530f5c502c811e8d7c8a1bd593f0"
+    },
+    {
+      "path": "src/app/participation/actions.ts",
+      "sha256": "70e861a5003edd4b1652c8a6e9bccc7acbf37d9bb5025c33b52e1f158df91da4"
+    },
+    {
+      "path": "src/app/participation/recovery.ts",
+      "sha256": "6201051afa73b41c9156de198e4edf7499a438fc458531a4e60499115ac05749"
+    },
+    {
+      "path": "src/app/privacy/page.tsx",
+      "sha256": "e9c77e27eb1fe3a55e32333f9b0693ad29e0bde3bc6e6bed7dbc43a52e6af3f3"
+    },
+    {
+      "path": "src/app/profile/actions.ts",
+      "sha256": "f37d3f40bc508e09bfa7169c8507936fb500d7be512ecda67907a43a0000c67e"
+    },
+    {
+      "path": "src/app/profile/page.tsx",
+      "sha256": "1c8249787dfee1a93b5e21f54cee4413610ba3137b51fb1030a2cc74191796b9"
+    },
+    {
+      "path": "src/app/register/page.tsx",
+      "sha256": "43521888b4e8f748df103791f76f3ae353ae182b261f78617ca66c7650a60179"
+    },
+    {
+      "path": "src/app/terms/page.tsx",
+      "sha256": "213f9c51e398dedfaa9593c95d8d12f486803d860237b294a82f37868747f8b5"
+    },
+    {
+      "path": "src/app/trips/[id]/conversation/page.tsx",
+      "sha256": "da6b2cc42402a88c9e0ab5210fba51b4d98354f601a156dc2cb72e2c807cff16"
+    },
+    {
+      "path": "src/app/trips/[id]/not-found.tsx",
+      "sha256": "48bf1b8c9599365ff624307ba537c76ab74fd3562b9ff6587133f7f46de7beba"
+    },
+    {
+      "path": "src/app/trips/[id]/page.tsx",
+      "sha256": "a987ce7125ec07ab8ee9e7926aad9e00989bdb0dd69799d51d6f062e3a5167cc"
+    },
+    {
+      "path": "src/app/trips/error.tsx",
+      "sha256": "c63d39c1c35cad33a753d9a74cc43c137f23820f352c034859d523c822c8609d"
+    },
+    {
+      "path": "src/app/trips/loading.tsx",
+      "sha256": "1b48115d21c9ffc2b7b0ff3d17d08ad6b7b988d44faa3ee99a56e522dca67b4d"
+    },
+    {
+      "path": "src/app/trips/new/actions.ts",
+      "sha256": "c9a28ee0c29241e01e2faaabb34dd044f5df89890c6ea277d09ca3b6099c9983"
+    },
+    {
+      "path": "src/app/trips/new/page.tsx",
+      "sha256": "88ac7667902d17b1dde4bf6ddba19f33a4aeec28597f1fe71b5bb73ffc94d0f4"
+    },
+    {
+      "path": "src/app/trips/page.tsx",
+      "sha256": "0136f987d7944d1cabb09e684d003c1be3606afc11fc548443ccc6237b1a2af0"
+    },
+    {
+      "path": "src/app/verify-email/page.tsx",
+      "sha256": "8ddfff98ecc1e29928b3bb2dc42cf4a7f2ff21470ed3c0411deae1f74ca91770"
+    },
+    {
+      "path": "src/components/AuthenticatedConversation.tsx",
+      "sha256": "e8e8c76bb6b190f928a7cb071e1335819e3a47a52ecddb86ef05fee892675611"
+    },
+    {
+      "path": "src/components/AuthForm.tsx",
+      "sha256": "9915aeadb29056a76488c4b2322942168b85fce56750d579ecfaf5eba2c5db16"
+    },
+    {
+      "path": "src/components/CancelTrip.tsx",
+      "sha256": "1a76977f0a49c6dd9a0bbeb7393bad6d7256ae702800a94141817bcfe00dae31"
+    },
+    {
+      "path": "src/components/ConfirmedOperation.tsx",
+      "sha256": "ad1c17bceb4ef5b1fbf11392189d438345ffb15e55d3f41dd16455887e72a8c3"
+    },
+    {
+      "path": "src/components/ConversationOutboxMaintenance.tsx",
+      "sha256": "bb2540d5511017e8e0fb65604ebcfc7aa3563324f857fe0aaca165b6d8a99c0a"
+    },
+    {
+      "path": "src/components/LoadingSkeleton.tsx",
+      "sha256": "d2a3a2c3dcd00875e720c03832515854097afa1f6c9cb6c0db6b50206f7f096a"
+    },
+    {
+      "path": "src/components/MatchResults.tsx",
+      "sha256": "9ec026d50b12e42bc48047c35aea23a32641373347f8cf0a6457ae5c95b54312"
+    },
+    {
+      "path": "src/components/ParticipationControls.tsx",
+      "sha256": "520807d9cfa8079c3fcf8bcd08bfce02c0d5acba305dd2bb4f40ce140c82ba60"
+    },
+    {
+      "path": "src/components/ParticipationSections.tsx",
+      "sha256": "c7c7fb1f35ea3b2bb10c23440f125df7dbf13e6bffd4ee0ed6a7dca797b2a5ad"
+    },
+    {
+      "path": "src/components/ProfileForm.tsx",
+      "sha256": "95c0a558ed28ea7a2267513967d020a490859be1386a945e3bdbec58cf6f7038"
+    },
+    {
+      "path": "src/components/PublishTripControl.tsx",
+      "sha256": "905ee197a1f366c7bf190c7909bcb0dd883f995948bf18cdcb4eb785fde2b578"
+    },
+    {
+      "path": "src/components/RealTripCard.tsx",
+      "sha256": "47c820682407316313aeadfd629a1c471d3c0b74a0d62112139226062e0360a4"
+    },
+    {
+      "path": "src/components/RealTripSearchForm.tsx",
+      "sha256": "01febe3f341951bfbe6ab54261964abf71f506cdbcf6e5c49544f1662bf351d1"
+    },
+    {
+      "path": "src/components/ReportReview.tsx",
+      "sha256": "5722bee617751e94cb8d4b793c8070911fea0e59d13564af8fb7959b000107b4"
+    },
+    {
+      "path": "src/components/SearchForm.tsx",
+      "sha256": "ae7e78e9c6a3887b74af084377dee50d8dd78efc6155d9da7c142e82a914a412"
+    },
+    {
+      "path": "src/components/TripCard.tsx",
+      "sha256": "d0d77154383c40cd60a56d8ac2f4283f91f535ec25e84570eae9375bc44d4de5"
+    },
+    {
+      "path": "src/components/TripConversation.tsx",
+      "sha256": "f9483dc30797acfc9a0f071ff989cc5a5a8fb361a1cde5dd39889640bd158617"
+    },
+    {
+      "path": "src/components/TripPreviewForm.tsx",
+      "sha256": "159a05b8e44e7fa28ea1461747a6ae26ca1dd15cfbde16cfad06a13c61619666"
+    },
+    {
+      "path": "src/lib/auth-policy.ts",
+      "sha256": "f1e977302ded0985b133e38dd80d6cf087b3553fbb7370347fa76289ddae8879"
+    },
+    {
+      "path": "src/lib/auth.ts",
+      "sha256": "49aceca377d55040dfa374e390d6b52c599c526ca11c7101402b3ae1d61af3de"
+    },
+    {
+      "path": "src/lib/conversation-controller.ts",
+      "sha256": "5c7d6a3b63b0d6f7dcc9c8ec4e7b8b6fed4b478aefd9dba367039f9ba832b3aa"
+    },
+    {
+      "path": "src/lib/conversation-outbox.ts",
+      "sha256": "b6aa6613734964e44247b33fb8aec881293596f0767f43467d45af240c321955"
+    },
+    {
+      "path": "src/lib/conversation-store.ts",
+      "sha256": "4ccb8fa59fed8875841290bcef37a929d07548e2ebc547e6241b9e5628907d63"
+    },
+    {
+      "path": "src/lib/conversation.ts",
+      "sha256": "4dddb0f28c171aa70cbfe77c50ff670339300bd9c9ce94b04659b475773582bd"
+    },
+    {
+      "path": "src/lib/home-trips.ts",
+      "sha256": "9b9229a8e72474798a084b9f55ef2cba4c93d6916ab1778606e10d5457ebdd58"
+    },
+    {
+      "path": "src/lib/matching.ts",
+      "sha256": "9aa711dccc9ae5cd535c18f2524d88ad7578caea20e4cbbc8c34f48010a119c9"
+    },
+    {
+      "path": "src/lib/participation-controller.ts",
+      "sha256": "79ec4760937d75059efd5fe3f9cd90a6881600497c8a886d9aedfd7076344987"
+    },
+    {
+      "path": "src/lib/participation-page.ts",
+      "sha256": "e26b8efad1b353202bb2ac78853609142e0637ce6233ef73e0d170f8e60cb2aa"
+    },
+    {
+      "path": "src/lib/participation-principal.ts",
+      "sha256": "63d768d2b41e5e8669df71447d589a951158fb77a0c35dcfce2cbf551492e08b"
+    },
+    {
+      "path": "src/lib/participation-reconciliation.ts",
+      "sha256": "5dbaf5a8b09b1394f3f03a10fef2b122e43453fbf31213b57a9585568256bf47"
+    },
+    {
+      "path": "src/lib/participation-store.ts",
+      "sha256": "a7e7c4a77568666f6f05aff4f130cd7dc04d6474dd7196b6a2ecbc7021a3599f"
+    },
+    {
+      "path": "src/lib/participation-ui.ts",
+      "sha256": "7a5a4d7ad0c89b8a94b14760a207984fb807ee5b5fdb27c438be2cfe93d0eb25"
+    },
+    {
+      "path": "src/lib/participation.ts",
+      "sha256": "73f8def719ea1f246a583b4b7f887ce712f39bd7d1c4b7387e765bbd9ec0ff4f"
+    },
+    {
+      "path": "src/lib/release-safety.ts",
+      "sha256": "ad1bc4178f70778fa5a3d11fc5c797a7bb3400c20d24d175c6342028c2da6b70"
+    },
+    {
+      "path": "src/lib/supabase/admission.ts",
+      "sha256": "17c82479fa53fcd5376a3a8b6c4f2043ae646c8d05a5cad35c085e5ab195ca93"
+    },
+    {
+      "path": "src/lib/supabase/cookie-policy.ts",
+      "sha256": "3572dd4570fc645dbd3eb4f985665e4c432810c9b43ed86553a3fc28eac9b894"
+    },
+    {
+      "path": "src/lib/supabase/server.ts",
+      "sha256": "206f805759833511f00303676fe095c38086c8c99fabac7380be6df62f1c06bc"
+    },
+    {
+      "path": "src/lib/trip-browse-store.ts",
+      "sha256": "d3cf9dff6c1927b7552113b25d3e7bf3e223256272449cae0d7b8453c44e4d09"
+    },
+    {
+      "path": "src/lib/trip-browsing.ts",
+      "sha256": "956f5818cb1441827d499f1a63ab56859949db8a346f2de4c592548631e57fe5"
+    },
+    {
+      "path": "src/lib/trip-input.ts",
+      "sha256": "dd71081a5e00375acbdb0f3285d478755f6f3253a8d266912aee8184e2450553"
+    },
+    {
+      "path": "src/lib/trip-publishing.ts",
+      "sha256": "2131e0952fd31b57af8e4b44e6532e115d213419752685a5efa2594e04be0304"
+    },
+    {
+      "path": "src/lib/trip-store.ts",
+      "sha256": "d50536fd45bc0e4de85ee8731150d3e27b33ebb8f74955551aa08fafc6e7e986"
+    },
+    {
+      "path": "src/lib/trips.ts",
+      "sha256": "7cf07734036fe20df641935796c5eb94e17b554bfa4160b29bd4a993fed59765"
+    },
+    {
+      "path": "src/proxy.ts",
+      "sha256": "cca3299cdca8d26bad788ee00945ea572eb18f1070ab79ab74c2e6e0c0160146"
+    }
+  ],
+  "migrations": [
+    {
+      "path": "supabase/migrations/20261031000100_phase_2_1_schema.sql",
+      "sha256": "2d700f7ea7f9d2eb7dfad4b3a11f77471848ab7de84b617068825020f9652f7f"
+    },
+    {
+      "path": "supabase/migrations/20261120000100_phase_2_2_signup_domain.sql",
+      "sha256": "02a25c17a0938d2741191909191fb4ead6c2ef397f8464b3f338b9582a57c4f9"
+    },
+    {
+      "path": "supabase/migrations/20261120000200_phase_2_3a_trip_intent_id.sql",
+      "sha256": "5110719aa3bc95c7d8dd792f5f9b0f62e64196411ea8b9a1f4ca9be89b863a68"
+    },
+    {
+      "path": "supabase/migrations/20261121000100_phase_2_4a_participation.sql",
+      "sha256": "ef0b15859f9bc00e1118c1edbe14a40565f66be7e96ad0853dd9d0bf7445d2e2"
+    },
+    {
+      "path": "supabase/migrations/20261125000100_phase_3_2a_conversation.sql",
+      "sha256": "97c5f1b4cac4467e37c7d28daa7c662324ddacb182f91f04367fe0a0a23b37b4"
+    },
+    {
+      "path": "supabase/migrations/20261126000100_phase_3_4_release_safety.sql",
+      "sha256": "3e68690dc77e6735d51fe1e447b3df1f543c0b98632d41b1dd7109775d7be36d"
+    },
+    {
+      "path": "supabase/migrations/20261127000100_phase_4_1a_pilot_admission.sql",
+      "sha256": "d7177d6418e1ba71aeeb285546a667e2112dea734c1a79543bb3bf25f102b02b"
+    },
+    {
+      "path": "supabase/migrations/20261127000200_phase_4_1b_seven_day_retention.sql",
+      "sha256": "edf41d728d45e24e38b23524ed522e4093c351dd10ef87cb2fd811dd5b607c5c"
+    },
+    {
+      "path": "supabase/migrations/20261127000300_phase_4_1c_retention_batch.sql",
+      "sha256": "e7311184e3d4f06927fff9de2d4682845fc231c9dcfe730e0fd328961aa33265"
+    },
+    {
+      "path": "supabase/migrations/20261127000400_phase_4_2_evidence_retention_batch.sql",
+      "sha256": "be9a7734efaa495ade370169e17974290209e4c576db1cdcca27a72eeafafd9a"
+    },
+    {
+      "path": "supabase/migrations/20261129000100_phase_4_4b_privilege_hardening.sql",
+      "sha256": "74231b9188bacbdbc5d7fe330da2b7e8b28ea3952da5089c4c9288dcc02252bc"
+    }
+  ]
+}

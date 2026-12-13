@@ -10,3 +10,54 @@
 .search{grid-template-columns:repeat(4,minmax(0,1fr))}.search .swap{display:none}
 @media(max-width:900px){.search{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.search{grid-template-columns:1fr}}
+
+.auth-page{max-width:680px}.auth-form{display:grid;gap:20px}.auth-form label{display:grid;gap:7px}.auth-form input,.auth-form textarea{width:100%}.auth-form button{justify-self:start}button:disabled{opacity:.6;cursor:wait}.navlinks form{margin:0}.navlinks .text-link{background:none;border:0;padding:0}.navlinks{flex-wrap:wrap}
+
+.trip-fields{border:0;padding:0;margin:0;min-width:0;display:grid;gap:20px}.publish-confirmation{margin:24px 0}.trip-fields:disabled{opacity:.7}
+
+.real-trip{overflow-wrap:anywhere}.real-trip p{font-size:13px}.trip-notes{white-space:pre-wrap}.browse-pagination{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:30px 0;flex-wrap:wrap}.real-search input{border-bottom:1px solid var(--line)}
+
+.participation{margin-block:1.5rem;overflow-wrap:anywhere}.participation.panel{padding:1.5rem}.participation-actions{display:flex;flex-wrap:wrap;gap:1rem}.participation form{display:grid;gap:1rem;margin-block:1rem}.participation select{display:block;max-width:100%;padding:.7rem;background:var(--cream,#fffdf4);color:inherit;border:1px solid #94a98e;border-radius:.5rem}.participation dialog{max-width:min(90vw,32rem);border:1px solid #76956c;border-radius:1rem;padding:1.5rem;background:#fffdf4;color:#243f2d}.participation dialog::backdrop{background:#162e2266}.participation button:focus-visible,.participation a:focus-visible,.participation input:focus-visible{outline:3px solid #517d41;outline-offset:3px}@media(max-width:600px){.participation-actions{display:grid}.participation .button{max-width:100%;white-space:normal}}
+.participation select:focus-visible{outline:3px solid #517d41;outline-offset:3px}
+.participation time{display:inline-block;font-variant-numeric:tabular-nums}
+.participation dialog{box-sizing:border-box;max-height:85dvh;overflow-y:auto}
+.participation dialog label{display:flex;align-items:flex-start;gap:.6rem;line-height:1.65}
+.participation input[type=checkbox]{min-width:1.1rem;min-height:1.1rem;margin-top:.3rem;accent-color:var(--green)}
+.participation .button{min-height:44px}
+@media(max-width:600px){.participation time{display:block}.participation select{width:100%;font-size:16px}.participation dialog{width:calc(100vw - 2rem);padding:1.2rem}.participation-actions{grid-template-columns:minmax(0,1fr)}}
+/* Browser acceptance: readable secondary text and usable mobile targets. */
+.muted{color:#58685d}.notice{color:#435b3f}
+.navlinks a{display:inline-flex;align-items:center;min-height:44px}
+.real-trip .tag,.real-trip .row{font-size:12px}
+.participation dialog{margin:auto;inset:0}
+@media(max-width:600px){.navlinks{flex-wrap:wrap;gap:8px 16px}.notice{font-size:13px;line-height:1.7}.real-search input,.real-search button{min-height:44px}}
+.tag{color:#3f633b}.trip-meta{color:#58685d;font-size:12px}
+footer{color:#58685d;font-size:12px;line-height:1.7}
+.card-bottom .text-link,.browse-pagination a,.participation a{display:inline-flex;align-items:center;min-height:44px}
+.navlinks a:focus-visible,.real-search :focus-visible,.create-form :focus-visible,.text-link:focus-visible{outline:3px solid #517d41;outline-offset:3px}
+
+/* Product Design and Mobile UX Refinement V1: status first, secondary actions. */
+.create-form[hidden]{display:none}.preview:focus{outline:3px solid #517d41;outline-offset:4px;scroll-margin-top:1rem}
+.application-state{padding:1rem 1.2rem;margin:1rem 0;border-left:5px solid #8a732e;border-radius:12px;background:#f7f0d9}.application-state p{font-size:1.35rem;font-weight:750;margin:0 0 .4rem}.application-state span{font-size:.95rem}.application-state--approved{background:#e8f1e2;border-color:#456b39}.application-state--rejected{background:#f6e9e4;border-color:#955b48}.application-state--withdrawn{background:#edf0ec;border-color:#68766a}
+.participation .button.secondary{background:transparent;color:#385631;border:1px solid #76956c}.withdrawal-dialog .withdrawal-submit{color:#884835;border-color:#ad7867}.withdrawal-dialog label{padding:1rem;background:#f2eee2;border-radius:10px;line-height:1.65}.withdrawal-dialog h3{font-size:1.35rem}.withdrawal-dialog p{line-height:1.75}.withdrawal-dialog [data-dialog-cancel]{width:100%;background:#3d5e34;color:#fffdf4}
+.skeleton-grid{display:grid;gap:1rem}.skeleton-line{height:1rem;margin:1rem 0;background:#dfe5d8;border-radius:6px;animation:skeleton-pulse 1.6s ease-in-out infinite}.skeleton-title{height:1.6rem;width:65%}.skeleton-short{width:45%}@keyframes skeleton-pulse{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.skeleton-line{animation:none}}@media(max-width:600px){.withdrawal-dialog{padding:1.5rem}.withdrawal-dialog form{margin-block:1.25rem;gap:1.25rem}.withdrawal-dialog button{width:100%;min-height:48px}}
+
+.participation .withdrawal-dialog .button[data-dialog-cancel]{background:#3d5e34;color:#fffdf4}
+
+/* Phase 3.1 reusable conversation UI; mounted only in the synthetic host. */
+.conversation{max-width:760px;margin:2rem auto;padding:1.25rem}.conversation-header h1{font-size:clamp(1.4rem,4vw,2rem);line-height:1.35;margin:.5rem 0}.conversation-header p{margin:.5rem 0}.conversation-toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin:.75rem 0}.conversation .button{min-height:44px}.conversation .button.secondary{background:transparent;color:#385631;border:1px solid #76956c}.conversation-messages{max-height:55dvh;min-height:10rem;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;padding:.75rem;border:1px solid #dce3d6;border-radius:12px;background:#f2f4ed}.conversation-message{width:90%;padding:.9rem 1rem;margin:.75rem 0;border-radius:14px;background:#fffdf5;border:1px solid #dce3d6}.conversation-message.outgoing{margin-left:auto;background:#e4eedc}.message-meta{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between;font-size:.8rem;color:#435b3f}.message-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:.5rem 0}.conversation-message .text-link{font-size:.8rem;min-height:44px;display:inline-flex;align-items:center}.conversation-composer label,.conversation-report label{display:grid;gap:.5rem}.conversation-composer textarea,.conversation-report select{width:100%;padding:.8rem;border:1px solid #76956c;border-radius:8px;font:inherit;background:#fffdf5;resize:vertical}.conversation-notice{min-height:1.5rem;margin:1rem 0}.conversation-privacy{font-size:.85rem;line-height:1.7}.conversation :focus-visible{outline:3px solid #517d41;outline-offset:3px}.conversation-empty{padding:1.5rem .5rem;line-height:1.7}@media(max-width:600px){.conversation{margin:1rem .5rem;padding:1rem}.conversation-message{width:95%}.conversation-toolbar .button{padding:.7rem 1rem}.conversation-composer textarea{font-size:16px}.conversation-messages{max-height:48dvh}}@media(prefers-reduced-motion:reduce){.conversation *{scroll-behavior:auto}}
+
+.conversation-header h1{letter-spacing:0}.conversation-report h2{font-size:1.2rem}
+
+/* Release operations retain the existing mobile-first visual system. */
+.release-operation{margin-block:1rem}.review-actions{display:flex;flex-wrap:wrap;gap:1rem}.confirmation-check{display:flex;align-items:flex-start;gap:.75rem;margin-block:1.25rem}.confirmation-check input{width:1.25rem;min-width:1.25rem;height:1.25rem}.policy{line-height:1.8}.policy h2{margin-top:2rem}.policy p{overflow-wrap:anywhere}.review-actions .panel{min-width:0}blockquote.message-body{margin-inline:0;padding:1rem;background:var(--surface,#f5f7f5);border-left:3px solid #74957b;overflow-wrap:anywhere}
+
+/* Native release confirmations must override the preflight margin reset. */
+.release-operation .withdraw-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(calc(100vw - 2rem),32rem);max-height:85dvh;overflow-y:auto;border:1px solid #76956c;border-radius:1rem;padding:1.5rem;background:#fffdf4;color:#243f2d}
+.release-operation .withdraw-dialog::backdrop{background:#162e2266}
+.release-operation .withdraw-dialog h2{font-size:1.4rem;line-height:1.4;margin:0 0 1rem}
+.release-operation .withdraw-dialog p{line-height:1.75;overflow-wrap:anywhere}
+.release-operation .withdraw-dialog .confirmation-check{padding:1rem;background:#f2eee2;border-radius:.65rem;line-height:1.65}
+.release-operation .withdraw-dialog .button:not(.secondary){background:#884835;color:#fffdf4}
+.release-operation button:focus-visible,.release-operation input:focus-visible{outline:3px solid #517d41;outline-offset:3px}
+@media(max-width:600px){.release-operation .withdraw-dialog{padding:1.25rem}.release-operation .withdraw-dialog .conversation-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}.release-operation .withdraw-dialog .button{width:100%;min-height:48px;white-space:normal}}

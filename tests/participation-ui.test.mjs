@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {findOwnApplication,statusLabel,canApprove,canWithdraw,participationTime} from '../src/lib/participation-ui.ts';
+import {safeNext} from '../src/lib/auth-policy.ts';
+const trip='11111111-1111-1111-1111-111111111111';
+const user={id:trip,email:'test@ucdavis.edu',email_confirmed_at:'2026-01-01T00:00:00Z'};
+const receipt=(id=trip)=>({application_id:id,trip_id:trip,party_size:2,status:'pending',created_at:'2026-01-01T00:00:00.123456Z',updated_at:'2026-01-01T00:00:00Z'});
+const deps=(rows)=>({enabled:true,getUser:async()=>user,store:{mine:async()=>({data:rows,error:null})}});
+test('all passenger states have Chinese labels',()=>{assert.deepEqual(Object.keys(statusLabel),['pending','approved','rejected','withdrawn']);for(const label of Object.values(statusLabel))assert.match(label,/[一-龥]/);});
+test('application times display consistent California winter/summer minutes without changing source precision',()=>{
+ const original='2026-01-01T10:00:00.123456Z';
+ assert.match(participationTime(original),/2026.*01.*01.*02:00.*加州时间/);
+ assert.match(participationTime('2026-07-01T10:00:00Z'),/2026.*07.*01.*03:00.*加州时间/);
+ assert.equal(participationTime('invalid'),'时间暂不可用');assert.match(original,/123456Z$/);
+});
+test('known own application is identified from authorized history',async()=>{const result=await findOwnApplication(trip,deps([receipt()]));assert.equal(result.kind,'found');assert.equal(result.request.party_size,2);});
+test('empty successful history proves absence',async()=>assert.equal((await findOwnApplication(trip,deps([]))).kind,'absent'));
+test('read failure never proves absence',async()=>{const d=deps([]);d.store.mine=async()=>({data:null,error:{kind:'transport'}});assert.equal((await findOwnApplication(trip,d)).kind,'error');});
+test('feature off does not query or authenticate',async()=>{const d={enabled:false,getUser:()=>{throw Error('auth');},store:{mine:()=>{throw Error('network');}}};assert.equal((await findOwnApplication(trip,d)).kind,'error');});
+test('ineligible callers cannot obtain application state',async()=>{const d=deps([]);d.getUser=async()=>null;assert.equal((await findOwnApplication(trip,d)).kind,'error');});
+test('bounded full history remains incomplete rather than absent',async()=>{let calls=0;const d=deps([]);d.store.mine=async query=>{calls++;const offset=query.after?parseInt(query.after.id.slice(-8),16):1000;return {error:null,data:Array.from({length:50},(_,n)=>({...receipt('22222222-2222-2222-2222-'+(offset-n-1).toString(16).padStart(12,'0')),trip_id:'33333333-3333-3333-3333-333333333333'}))};};assert.equal((await findOwnApplication(trip,d)).kind,'incomplete');assert.equal(calls,3);});
+test('approval presentation handles stale capacity and closed trips',()=>{assert.equal(canApprove('active',true,2,2),true);for(const args of [['cancelled',true,1,2],['completed',true,1,2],['active',false,1,2],['active',true,3,2]])assert.equal(canApprove(...args),false);});
+test('withdrawal allows pending closed history and approved before departure',()=>{assert.ok(canWithdraw('pending',false));assert.ok(canWithdraw('approved',true));assert.ok(canWithdraw('approved',null));assert.equal(canWithdraw('approved',false),false);for(const status of ['rejected','withdrawn'])assert.equal(canWithdraw(status,true),false);});
+test('owner return path is strict and does not admit external or query redirects',()=>{const path=`/dashboard/trips/${trip}/requests`;assert.equal(safeNext(path),path);for(const value of ['https://evil.test'+path,path+'?next=evil',path+'#x',path+'/other',path+'\n'])assert.equal(safeNext(value),'/dashboard');});
+const source=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+test('feature-off route and existing page branches retain closed controls',()=>{assert.match(source('src/app/trips/[id]/page.tsx'),/participationEnabled\(process.env\).*PassengerPanel/s);assert.match(source('src/app/trips/[id]/page.tsx'),/<button disabled/);assert.match(source('src/app/dashboard/page.tsx'),/participationEnabled\(process.env\).*ApplicationHistory/s);assert.match(source('src/lib/participation-page.ts'),/if\(!participationEnabled\(process.env\)\) return null/);});
+test('owner access is server verified before safe owner RPC projection',()=>{const route=source('src/app/dashboard/trips/[id]/requests/page.tsx');assert.match(route,/requireUser/);assert.match(route,/eq\('owner_id',user.id\)/);assert.match(route,/data.owner_id!==user.id/);assert.match(route,/notFound/);const view=source('src/components/ParticipationSections.tsx');assert.doesNotMatch(view,/auth.users|trip_participants|profiles|email/);assert.doesNotMatch(view,/>\{row\.application_id\}</);});
+test('dialog markup has labels and confirmation is not submitted as an authorization claim',()=>{const ui=source('src/components/ParticipationControls.tsx');assert.match(ui,/<dialog.*aria-labelledby/);assert.match(ui,/showModal/);assert.match(ui,/requiresConfirmation:approved,confirmed/);assert.match(ui,/type="checkbox" checked=/);assert.doesNotMatch(ui,/name="confirmed"/);});
+test('UI is wired to shared controller and recovery is outside dialogs (static integration boundary)',()=>{
+ const ui=source('src/components/ParticipationControls.tsx');
+ for(const text of ['useSyncExternalStore','controller.perform(','recoverParticipation(','reconcileParticipation','router.refresh()'])assert.ok(ui.includes(text));
+ assert.ok(ui.indexOf('entry.outcome.message')<ui.indexOf('<dialog'));
+ assert.match(source('src/app/participation/recovery.ts'),/context.principal!==expectedPrincipal/);
+ assert.match(source('src/app/participation/actions.ts'),/participationPrincipal\(data.user.id\)!==expectedPrincipal/);
+ assert.doesNotMatch(source('src/components/ParticipationSections.tsx'),/randomUUID/);
+ assert.match(source('src/components/ParticipationSections.tsx'),/key=\{context.principal\}/);
+ assert.doesNotMatch(ui,/service_role|from\(/);
+});
+
+test('loading error and existing receipt routes remain present',()=>{assert.match(source('src/app/dashboard/loading.tsx'),/LoadingSkeleton/);assert.match(source('src/components/LoadingSkeleton.tsx'),/role="status"/);assert.match(source('src/app/dashboard/error.tsx'),/role="alert"/);assert.match(source('src/app/dashboard/page.tsx'),/ownedReceipt/);assert.match(source('src/app/dashboard/page.tsx'),/行程已保存/);assert.match(source('src/components/ParticipationSections.tsx'),/history.data.nextCursor/);assert.match(source('src/app/participation/actions.ts'),/revalidatePath\(`\/dashboard\/trips\/\$\{input.tripId\}\/requests`\)/);});
