@@ -104,27 +104,39 @@ Actual locally running application, **demonstration data only**. Images are crop
 for readability; no states, message text or counts were generated or retouched.
 
 ### Homepage
+
 ![Homepage showing the airport trip search](docs/screenshots/home.png)
+
 The starting point for students planning the same journey.
 
 ### Preview before publication
+
 ![Trip preview with a separate final confirmation](docs/screenshots/publish.png)
+
 The Davis → SFO plan is reviewed before any publication is saved.
 
 ### Search results
+
 ![Route and date filters returning a published trip](docs/screenshots/search.png)
+
 Real stored trip discovery by route text and date, without a matching score.
 
 ### Organizer approval
+
 ![A pending two-person request with approval and rejection controls](docs/screenshots/approval.png)
+
 The organizer decides on the whole party; a pending request does not reserve capacity.
 
 ### Capacity after approval
+
 ![Approved party of two with zero remaining capacity](docs/screenshots/capacity.png)
+
 Database-backed approval changes available capacity from two places to zero.
 
 ### Trip group conversation
+
 ![Two labelled demonstration messages in the trip room](docs/screenshots/conversation.png)
+
 Approved members coordinate timing and luggage without exposing email addresses.
 
 ## Current limits and next steps
